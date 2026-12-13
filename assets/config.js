@@ -1,7 +1,7 @@
 // 網站設定：改這裡就好
 window.ZZ_CONFIG = {
   // Google OAuth Web Client ID（xxxxx.apps.googleusercontent.com）
-  CLIENT_ID: "REPLACE_WITH_CLIENT_ID",
+  CLIENT_ID: "233774465903-tr2tio69ttm93rhh5bdn6bsbemtmqv8r.apps.googleusercontent.com",
 
   // Apps Script Web App 部署網址（https://script.google.com/macros/s/.../exec）
   API_URL: "REPLACE_WITH_APPS_SCRIPT_URL",

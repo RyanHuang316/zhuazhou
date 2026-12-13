@@ -7,7 +7,7 @@
  */
 
 // ======== 設定 ========
-const CLIENT_ID = 'REPLACE_WITH_CLIENT_ID';            // 與前端 config.js 相同
+const CLIENT_ID = '233774465903-tr2tio69ttm93rhh5bdn6bsbemtmqv8r.apps.googleusercontent.com';            // 與前端 config.js 相同
 const ADMIN_EMAILS = ['REPLACE_WITH_YOUR_GMAIL'];       // 能看管理頁的 Google 帳號（小寫）
 const DEADLINE = '2026-12-23T23:59:59+08:00';           // 截止後不能新增或修改
 const SHEET_NAME = '回覆';
