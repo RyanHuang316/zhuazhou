@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF5EA">
+  <title>抓周回覆統計（主辦人）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" style="padding-bottom:0">
+    <span class="eyebrow">主辦人專用</span>
+    <h1 style="font-size:34px">抓周回覆統計</h1>
+    <p class="fullnames" id="a-deadline"></p>
+  </header>
+
+  <section class="card">
+    <div id="st-setup" class="notice" hidden>請先在 assets/config.js 填入 Client ID 與 Apps Script 網址。</div>
+    <div id="st-signin" class="signin-box" hidden>
+      <p>請用主辦人的 Google 帳號登入</p>
+      <div id="gsi-btn"></div>
+    </div>
+    <div id="st-loading" hidden><div class="spinner"></div><p class="notice">讀取中…</p></div>
+    <div id="st-denied" class="notice" hidden>
+      <p id="denied-msg">這個頁面只有主辦人能看。</p>
+      <button type="button" class="btn btn-ghost btn-sm" data-signout>換帳號</button>
+    </div>
+
+    <div id="st-data" hidden>
+      <div class="who"><span>登入身分：<b id="who-email"></b></span><button type="button" class="linkish" data-signout>登出</button></div>
+      <h2><span class="dot"></span>總覽</h2>
+      <div class="stats">
+        <div class="stat hl"><div class="n" id="s-total">0</div><div class="k">到場總人數</div></div>
+        <div class="stat"><div class="n" id="s-adults">0</div><div class="k">大人</div></div>
+        <div class="stat"><div class="n" id="s-kids">0</div><div class="k">小朋友</div></div>
+        <div class="stat y"><div class="n" id="s-meat">0</div><div class="k">葷食</div></div>
+        <div class="stat l"><div class="n" id="s-veg">0</div><div class="k">素食</div></div>
+        <div class="stat"><div class="n" id="s-chairs">0</div><div class="k">兒童椅</div></div>
+      </div>
+      <p class="notice" style="font-size:14px;margin:12px 0 0">
+        共 <b id="s-resp">0</b> 筆回覆：<b id="s-groups">0</b> 組出席、<b id="s-declined">0</b> 組不克出席
+      </p>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="copy-btn">複製給餐廳的人數</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="refresh-btn">重新整理</button>
+        <a class="btn btn-ghost btn-sm" id="sheet-link" target="_blank" rel="noopener">開啟試算表</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="list-card" hidden>
+    <h2><span class="dot"></span>回覆明細</h2>
+    <div class="filters" id="filters">
+      <button type="button" data-f="all" class="on">全部</button>
+      <button type="button" data-f="yes">出席</button>
+      <button type="button" data-f="no">不克出席</button>
+      <button type="button" data-f="veg">有素食</button>
+      <button type="button" data-f="msg">有留言</button>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </section>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="ZZ.onGsiLoad()"></script>
+</body>
+</html>
