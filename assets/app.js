@@ -10,13 +10,7 @@
 
   // ---------- 活動資訊 ----------
   function renderEvent() {
-    const ev = C.EVENT, t = ZZ.tp(ev.START), p2 = (n) => String(n).padStart(2, "0");
-    const when = $("#ev-when");
-    when.textContent = "";
-    [`${t.y}/${p2(t.m)}/${p2(t.d)}（${t.w}）`, `${p2(t.h)}:${p2(t.mi)}`]
-      .forEach((s, i) => { if (i) when.appendChild(document.createElement("i")); when.appendChild(document.createTextNode(s)); });
-    $("#ev-addr").textContent = [ev.VENUE_NAME, ev.VENUE_ADDRESS].filter(Boolean).join("：") || "查看地圖";
-    $("#ev-addr").href = ev.MAP_URL;
+    const ev = C.EVENT;
     $("#ev-map").href = ev.MAP_URL;
 
     const days = Math.ceil((new Date(ev.START) - Date.now()) / 86400e3);
