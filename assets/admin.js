@@ -73,7 +73,7 @@
 
   $("#copy-btn").addEventListener("click", async () => {
     const t = data.totals;
-    const text = `抓周 ${ZZ.fmtMD(C.EVENT.START)} 人數：大人 ${t.adults} 位（葷 ${t.meat}、素 ${t.veg}），小朋友 ${t.kids} 位` +
+    const text = `抓週 ${ZZ.fmtMD(C.EVENT.START)} 人數：大人 ${t.adults} 位（葷 ${t.meat}、素 ${t.veg}），小朋友 ${t.kids} 位` +
       (t.highChairs ? `，需要兒童椅 ${t.highChairs} 張` : "") + `，共 ${t.total} 位。`;
     try { await navigator.clipboard.writeText(text); ZZ.toast("已複製"); }
     catch (e) { prompt("請手動複製：", text); }

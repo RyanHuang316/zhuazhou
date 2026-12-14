@@ -1,4 +1,4 @@
-# zhuazhou — 玥玥 & 珞珞 抓周出席回覆
+# zhuazhou — 玥玥 & 珞珞 抓週出席回覆
 
 - 報名頁：https://ryanhuang316.github.io/zhuazhou/
 - 主辦人統計頁：https://ryanhuang316.github.io/zhuazhou/admin.html
@@ -8,7 +8,7 @@
 ## 一次性設定
 
 ### 1. Google Sheet + Apps Script
-1. 建立一個新的 Google 試算表（例如「抓周回覆」）。
+1. 建立一個新的 Google 試算表（例如「抓週回覆」）。
 2. 「擴充功能 → Apps Script」，把 `apps-script/Code.gs` 全部貼上，取代預設內容。
 3. 修改檔案最上方的設定：
    - `CLIENT_ID`：OAuth Web Client ID

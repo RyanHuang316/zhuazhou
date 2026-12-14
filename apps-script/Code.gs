@@ -1,5 +1,5 @@
 /**
- * 玥玥 & 珞珞 抓周報名 — Apps Script 後端
+ * 玥玥 & 珞珞 抓週報名 — Apps Script 後端
  *
  * 部署方式：在 Google Sheet 裡「擴充功能 → Apps Script」貼上本檔，
  * 部署為網頁應用程式：執行身分「我」、存取權「所有人」。

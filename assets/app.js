@@ -13,15 +13,15 @@
     const ev = C.EVENT, t = ZZ.tp(ev.START), p2 = (n) => String(n).padStart(2, "0");
     const when = $("#ev-when");
     when.textContent = "";
-    [`${t.y}/${p2(t.m)}/${p2(t.d)}（${t.w}）`, `${p2(t.h)}:${p2(t.mi)}`, ev.VENUE_NAME || ""].filter(Boolean)
+    [`${t.y}/${p2(t.m)}/${p2(t.d)}（${t.w}）`, `${p2(t.h)}:${p2(t.mi)}`]
       .forEach((s, i) => { if (i) when.appendChild(document.createElement("i")); when.appendChild(document.createTextNode(s)); });
-    $("#ev-addr").textContent = ev.VENUE_ADDRESS || "查看地圖";
+    $("#ev-addr").textContent = [ev.VENUE_NAME, ev.VENUE_ADDRESS].filter(Boolean).join("：") || "查看地圖";
     $("#ev-addr").href = ev.MAP_URL;
     $("#ev-map").href = ev.MAP_URL;
 
     const days = Math.ceil((new Date(ev.START) - Date.now()) / 86400e3);
     const cd = $("#countdown");
-    if (days > 1) { cd.innerHTML = `距離抓周還有<b>${days}</b>天`; show(cd, true); }
+    if (days > 1) { cd.innerHTML = `距離抓週還有<b>${days}</b>天`; show(cd, true); }
     else if (days === 1) { cd.textContent = "就是明天了！"; show(cd, true); }
     else if (days === 0) { cd.textContent = "就是今天！等你來 🎉"; show(cd, true); }
 

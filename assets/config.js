@@ -10,7 +10,7 @@ window.ZZ_CONFIG = {
     // 2027/1/9（六）12:30，台北時間
     START: "2027-01-09T12:30:00+08:00",
     VENUE_NAME: "貝貝魯多",
-    VENUE_ADDRESS: "臺中市北屯區大坑里光西巷 6-1 號",
+    VENUE_ADDRESS: "台中市北屯區光西巷 6-1 號",
     MAP_URL: "https://maps.app.goo.gl/ETe1ppBkkKNuwj798",
   },
 
