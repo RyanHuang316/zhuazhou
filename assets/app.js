@@ -10,13 +10,13 @@
 
   // ---------- 活動資訊 ----------
   function renderEvent() {
-    const ev = C.EVENT, t = ZZ.tp(ev.START);
-    $("#ev-date").textContent = `${t.y}/${t.m}/${t.d}（${t.w}）`;
-    const ampm = t.h < 11 ? "上午" : t.h < 14 ? "中午" : t.h < 18 ? "下午" : "晚上";
-    const h12 = t.h > 12 ? t.h - 12 : t.h;
-    $("#ev-time").textContent = `${ampm} ${h12}:${String(t.mi).padStart(2, "0")}`;
-    $("#ev-venue").textContent = ev.VENUE_NAME || "活動地點";
-    $("#ev-addr").textContent = ev.VENUE_ADDRESS || "";
+    const ev = C.EVENT, t = ZZ.tp(ev.START), p2 = (n) => String(n).padStart(2, "0");
+    const when = $("#ev-when");
+    when.textContent = "";
+    [`${t.y}/${p2(t.m)}/${p2(t.d)}（${t.w}）`, `${p2(t.h)}:${p2(t.mi)}`, ev.VENUE_NAME || ""].filter(Boolean)
+      .forEach((s, i) => { if (i) when.appendChild(document.createElement("i")); when.appendChild(document.createTextNode(s)); });
+    $("#ev-addr").textContent = ev.VENUE_ADDRESS || "查看地圖";
+    $("#ev-addr").href = ev.MAP_URL;
     $("#ev-map").href = ev.MAP_URL;
 
     const days = Math.ceil((new Date(ev.START) - Date.now()) / 86400e3);
