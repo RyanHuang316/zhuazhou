@@ -33,6 +33,8 @@ function doPost(e) {
       case 'get':    out = { ok: true, ...meta_(user), response: findResponse_(user.email) }; break;
       case 'submit': out = { ok: true, ...meta_(user), response: submit_(user, req.data || {}) }; break;
       case 'admin':  out = { ok: true, ...meta_(user), ...admin_(user) }; break;
+      case 'adminSave':   requireAdmin_(user); out = { ok: true, response: adminSave_(user, req.data || {}) }; break;
+      case 'adminDelete': requireAdmin_(user); adminDelete_(String((req.data || {}).key || '')); out = { ok: true }; break;
       default: throw new Error('未知的操作');
     }
   } catch (err) {
@@ -72,6 +74,10 @@ function isAdmin_(email) {
   return ADMIN_EMAILS.map(s => s.toLowerCase()).indexOf(email) !== -1;
 }
 
+function requireAdmin_(user) {
+  if (!isAdmin_(user.email)) throw new Error('這個頁面只有主辦人能看');
+}
+
 function meta_(user) {
   return {
     user: { email: user.email, name: user.name },
@@ -94,6 +100,8 @@ function sheet_() {
   return sh;
 }
 
+const PROXY_PREFIX = '代填:';
+
 function rowIndexByEmail_(sh, email) {
   const n = sh.getLastRow() - 1;
   if (n <= 0) return -1;
@@ -105,8 +113,11 @@ function rowIndexByEmail_(sh, email) {
 }
 
 function rowToObj_(r) {
+  const key = String(r[COL['Email']] || '');
   return {
-    email: r[COL['Email']],
+    key: key,
+    proxy: key.indexOf(PROXY_PREFIX) === 0,
+    email: key.indexOf(PROXY_PREFIX) === 0 ? '' : key,
     name: r[COL['稱呼']],
     attending: r[COL['出席']] === '會出席',
     adults: Number(r[COL['大人']]) || 0,
@@ -141,7 +152,31 @@ function safeText_(s, maxLen) {
 
 function submit_(user, d) {
   if (Date.now() > new Date(DEADLINE).getTime()) throw new Error('報名已截止，如需更改請直接聯繫我們');
+  return writeRow_(user.email, safeText_(user.name, 80), d, false);
+}
 
+/** 主辦人代填／修改：沒有 key 就新增一筆代填，有 key 就更新那一筆 */
+function adminSave_(user, d) {
+  let key = String(d.key || '');
+  if (!key) key = PROXY_PREFIX + Utilities.getUuid().slice(0, 8);
+  return writeRow_(key, null, d, true, '主辦人代填（' + user.email + '）');
+}
+
+function adminDelete_(key) {
+  if (!key) throw new Error('缺少要刪除的資料');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = sheet_();
+    const idx = rowIndexByEmail_(sh, key.toLowerCase());
+    if (idx < 0) throw new Error('找不到這筆資料，可能已被刪除');
+    sh.deleteRow(idx);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function writeRow_(key, googleName, d, mustExistIfKeyed, proxyLabel) {
   const name = safeText_(d.name, 40);
   if (!name) throw new Error('請填寫稱呼');
   const attending = d.attending === true;
@@ -160,11 +195,13 @@ function submit_(user, d) {
   lock.waitLock(10000);
   try {
     const sh = sheet_();
-    const idx = rowIndexByEmail_(sh, user.email);
+    const idx = rowIndexByEmail_(sh, key.toLowerCase());
+    if (mustExistIfKeyed && d.key && idx < 0) throw new Error('找不到這筆資料，可能已被刪除');
     const now = new Date();
     const row = [];
-    row[COL['Email']] = user.email;
-    row[COL['Google 名稱']] = safeText_(user.name, 80);
+    row[COL['Email']] = key;
+    row[COL['Google 名稱']] = googleName != null ? googleName
+      : (idx > 0 ? sh.getRange(idx, COL['Google 名稱'] + 1).getValue() : proxyLabel);
     row[COL['稱呼']] = name;
     row[COL['出席']] = attending ? '會出席' : '不克出席';
     row[COL['大人']] = adults;
@@ -188,7 +225,7 @@ function submit_(user, d) {
 }
 
 function admin_(user) {
-  if (!isAdmin_(user.email)) throw new Error('這個頁面只有主辦人能看');
+  requireAdmin_(user);
   const sh = sheet_();
   const n = sh.getLastRow() - 1;
   const rows = n > 0 ? sh.getRange(2, 1, n, HEADERS.length).getValues().map(rowToObj_) : [];

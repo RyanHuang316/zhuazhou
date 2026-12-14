@@ -46,11 +46,51 @@
         共 <b id="s-resp">0</b> 筆回覆：<b id="s-groups">0</b> 組出席、<b id="s-declined">0</b> 組不克出席
       </p>
       <div class="admin-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="copy-btn">複製給餐廳的人數</button>
+        <button type="button" class="btn btn-primary btn-sm" id="add-btn">＋ 代填回覆</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="copy-btn">複製給餐廳的人數</button>
         <button type="button" class="btn btn-ghost btn-sm" id="refresh-btn">重新整理</button>
         <a class="btn btn-ghost btn-sm" id="sheet-link" target="_blank" rel="noopener">開啟試算表</a>
       </div>
     </div>
+  </section>
+
+
+  <section class="card" id="proxy-card" hidden>
+    <h2><span class="dot"></span><span id="p-title">代填回覆</span></h2>
+    <p class="notice" style="text-align:left;padding:0 0 12px;font-size:14px">幫沒有 Google 帳號的親友登記，例如長輩用 LINE 或電話告訴你的人數。</p>
+    <form id="p-form" novalidate>
+      <div class="field">
+        <label for="p-name">稱呼</label>
+        <input type="text" id="p-name" maxlength="40" placeholder="例如：外公外婆、二姑一家" required>
+      </div>
+      <div class="field">
+        <span class="label">是否出席</span>
+        <div class="choice">
+          <input type="radio" name="p-att" id="p-yes" value="yes"><label for="p-yes"><span class="em">🎉</span>會出席</label>
+          <input type="radio" name="p-att" id="p-no" value="no"><label for="p-no"><span class="em">💌</span>不克出席</label>
+        </div>
+      </div>
+      <div id="p-counts" class="counts" hidden>
+        <div class="count-row"><div class="t">大人</div>
+          <div class="stepper" data-k="adults"><button type="button" data-d="-1" aria-label="減少大人">−</button><output>1</output><button type="button" data-d="1" aria-label="增加大人">+</button></div></div>
+        <div class="count-row sub"><div class="t">其中素食</div>
+          <div class="stepper" data-k="veg"><button type="button" data-d="-1" aria-label="減少素食">−</button><output>0</output><button type="button" data-d="1" aria-label="增加素食">+</button></div></div>
+        <div class="count-row sub"><div class="t">葷食</div><div class="fixed-val" id="p-meat">1</div></div>
+        <div class="count-row"><div class="t">小朋友<small>不用準備餐點</small></div>
+          <div class="stepper" data-k="kids"><button type="button" data-d="-1" aria-label="減少小朋友">−</button><output>0</output><button type="button" data-d="1" aria-label="增加小朋友">+</button></div></div>
+        <div class="count-row sub" id="p-row-chairs" hidden><div class="t">需要兒童椅</div>
+          <div class="stepper" data-k="highChairs"><button type="button" data-d="-1" aria-label="減少兒童椅">−</button><output>0</output><button type="button" data-d="1" aria-label="增加兒童椅">+</button></div></div>
+      </div>
+      <div class="field">
+        <label for="p-msg">備註<span class="hint">（選填，例如：會晚到、聯絡人）</span></label>
+        <textarea id="p-msg" maxlength="300"></textarea>
+      </div>
+      <p class="error" id="p-err" role="alert"></p>
+      <div class="admin-actions">
+        <button type="submit" class="btn btn-primary" id="p-save">儲存</button>
+        <button type="button" class="btn btn-ghost" id="p-cancel">取消</button>
+      </div>
+    </form>
   </section>
 
   <section class="card" id="list-card" hidden>
@@ -61,6 +101,7 @@
       <button type="button" data-f="no">不克出席</button>
       <button type="button" data-f="veg">有素食</button>
       <button type="button" data-f="msg">有留言</button>
+      <button type="button" data-f="proxy">代填</button>
     </div>
     <div class="rlist" id="rlist"></div>
   </section>
