@@ -4,7 +4,7 @@ window.ZZ_CONFIG = {
   CLIENT_ID: "233774465903-tr2tio69ttm93rhh5bdn6bsbemtmqv8r.apps.googleusercontent.com",
 
   // Apps Script Web App 部署網址（https://script.google.com/macros/s/.../exec）
-  API_URL: "REPLACE_WITH_APPS_SCRIPT_URL",
+  API_URL: "https://script.google.com/macros/s/AKfycbxysfZOAsYmZ66TgaqDxz1bBFvpbX8Pc3BCdSIc93jHAQIVtRdLF4e7L15P6m1__apm/exec",
 
   EVENT: {
     // 2027/1/9（六）12:30，台北時間
