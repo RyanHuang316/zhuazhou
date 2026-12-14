@@ -57,6 +57,7 @@ body {
   margin: 0 0 6px; transform: rotate(-6deg); transform-origin: left center;
   text-align: left; padding-left: 4px; white-space: nowrap;
 }
+.born { font-family: var(--font-script); font-weight: 500; color: #8C95AD; font-size: clamp(17px, 4.8vw, 22px); margin: -2px 0 8px; text-align: right; padding-right: 8%; letter-spacing: .04em; }
 .hero h1 {
   margin: 0; font-family: var(--font-cjk); font-weight: 700;
   color: var(--blue); line-height: 1.12;
