@@ -89,10 +89,34 @@
       });
       ZZ.renderButton();
       ZZ._gsiReady = true;
-      if (!ZZ.token) google.accounts.id.prompt();
+      if (!ZZ.token && !ZZ.inApp) google.accounts.id.prompt();
+    },
+    // App 內建瀏覽器（LINE、FB、IG…）不允許 Google 登入
+    inApp: (function () {
+      const ua = navigator.userAgent || "";
+      return /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|KAKAOTALK|Threads|; wv\)/i.test(ua) ||
+        (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+    })(),
+    showInAppNote() {
+      const note = document.getElementById("inapp-note");
+      if (!note) return false;
+      const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      const url = location.origin + location.pathname;
+      document.getElementById("inapp-how").textContent = ios
+        ? "目前是 App 內建的瀏覽器，Google 不允許在這裡登入。請點畫面上的「⋯」或分享圖示，選「在 Safari 開啟」；或複製下面的網址，貼到 Safari。"
+        : "目前是 App 內建的瀏覽器，Google 不允許在這裡登入。請點右上角「⋮」，選「用瀏覽器開啟」；或複製下面的網址，貼到 Chrome。";
+      const input = document.getElementById("inapp-url");
+      input.value = url;
+      document.getElementById("inapp-copy-btn").onclick = async () => {
+        try { await navigator.clipboard.writeText(url); ZZ.toast("已複製網址"); }
+        catch (e) { input.focus(); input.select(); document.execCommand && document.execCommand("copy"); ZZ.toast("已複製網址"); }
+      };
+      note.hidden = false;
+      return true;
     },
     renderButton() {
       const el = document.getElementById("gsi-btn");
+      if (ZZ.inApp && ZZ.showInAppNote()) { if (el) el.hidden = true; return; }
       if (!el || !window.google || !google.accounts) return;
       el.innerHTML = "";
       google.accounts.id.renderButton(el, {
@@ -115,4 +139,5 @@
   });
 
   window.ZZ = ZZ;
+  if (ZZ.inApp && ZZ.showInAppNote()) { const b = document.getElementById("gsi-btn"); if (b) b.hidden = true; }
 })();

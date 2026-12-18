@@ -285,3 +285,9 @@ textarea { resize: vertical; min-height: 84px; }
 .art-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .art-actions .btn { min-height: 46px; font-size: 15px; padding: 0 12px; }
 .art-block .countdown { margin-top: 12px; background: rgba(251,251,252,.85); }
+
+/* App 內建瀏覽器提示 */
+.inapp { text-align: left; background: #FFF6E6; border: 1px solid #F0D9A8; color: #6B4E16; border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 15px; line-height: 1.7; }
+.inapp b { display: block; font-size: 17px; margin-bottom: 4px; }
+.inapp-copy { display: flex; gap: 8px; margin-top: 10px; }
+.inapp-copy input { flex: 1; min-width: 0; font-size: 14px; padding: 8px 10px; border-radius: 10px; }

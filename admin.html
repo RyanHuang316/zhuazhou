@@ -10,6 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // LINE 內建瀏覽器無法 Google 登入：自動改用手機預設瀏覽器開啟
+    (function () {
+      var ua = navigator.userAgent || "";
+      if (/\bLine\//i.test(ua) && !/[?&]openExternalBrowser=1/.test(location.search)) {
+        location.replace(location.pathname + (location.search ? location.search + "&" : "?") + "openExternalBrowser=1" + location.hash);
+      }
+    })();
+  </script>
 </head>
 <body>
 <div class="wrap">
@@ -23,6 +32,14 @@
     <div id="st-setup" class="notice" hidden>請先在 assets/config.js 填入 Client ID 與 Apps Script 網址。</div>
     <div id="st-signin" class="signin-box" hidden>
       <p>請用主辦人的 Google 帳號登入</p>
+      <div id="inapp-note" class="inapp" hidden>
+        <b>請改用 Safari 或 Chrome 開啟</b>
+        <span id="inapp-how">目前是 App 內建的瀏覽器，Google 不允許在這裡登入。</span>
+        <div class="inapp-copy">
+          <input type="text" id="inapp-url" readonly aria-label="網址">
+          <button type="button" class="btn btn-primary btn-sm" id="inapp-copy-btn">複製網址</button>
+        </div>
+      </div>
       <div id="gsi-btn"></div>
     </div>
     <div id="st-loading" hidden><div class="spinner"></div><p class="notice">讀取中…</p></div>
